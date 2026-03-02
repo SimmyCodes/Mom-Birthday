@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday Mom!</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color:rgb(248, 195, 255);
+            text-align: center;
+            padding: 50px;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #ff0efb;
+            margin-top: 0;
+            margin-bottom: 5;
+            text-shadow: 2px 2px 4px #000000;
+        }
+
+        h2 {
+            font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            color: #000000;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+
+        /* Balloon Container */
+        .balloons {
+            margin-top: 40px;
+        }
+
+        /* Balloon Style */
+        .balloon {
+            display: inline-block;
+            width: 150px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 20px;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            border: 5px solid rgb(247, 18, 255);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Balloon Strings */
+        .balloon::after {
+            content: "";
+            position: absolute;
+            width: 5px;
+            height: 60px;
+            background: #ff0efb;
+            left: 50%;
+            bottom: -60px;
+        }
+
+        /* Floating animation */
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+
+        p {
+            font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            font-size: 1.4em;
+            margin-top: 50px;
+            font-size: x-larger;
+        }
+
+        footer {
+            font-style: bold;
+            font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            margin-top: 40px;
+            color: #FF1493;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Happy Birthday Punka! 🎉🎉</h1>
+    <h2>Wishing you a day full of love, peace, happiness, laughter, kindness and warmth. May all your prayers be answered and your years be tripled💖💖</h2>
+
+    <div class="balloons">
+        <div class="balloon" style="background-image: url('mom1\ copy.jpg');"></div>
+        <div class="balloon" style="background-image: url('mom2\ copy.jpg');"></div>
+        <div class="balloon" style="background-image: url('mom3\ copy.jpg');"></div>
+    </div>
+
+    <p>Every picture holds a memory, and every memory holds love. Thank you for always being the heart of our family. We love you! Always!
+    Thank you for being the best mom in the world.</p>
+
+    <footer>With all my love, Punka❤️</footer>
+
+<canvas id="confetti"></canvas>
+
+<style>
+    #confetti {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: -1;
+    }
+</style>
+
+<script>
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+const middlePoint = canvas.height / 2;
+
+function createConfetti() {
+    for (let i = 0; i < 80; i++) {
+        confetti.push({
+            x: Math.random() * canvas.width,
+            y: canvas.height + Math.random() * 50,
+            size: Math.random() * 6 + 3,
+            speed: Math.random() * 1.2 + 0.5,
+            opacity: 1,
+            color: `hsl(${Math.random() * 360}, 100%, 65%)`
+        });
+    }
+}
+
+function updateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    confetti.forEach((piece) => {
+        piece.y -= piece.speed;
+
+        // Fade out as it approaches middle
+        if (piece.y < middlePoint) {
+            piece.opacity -= 0.02;
+        }
+
+        ctx.globalAlpha = piece.opacity;
+        ctx.fillStyle = piece.color;
+        ctx.beginPath();
+        ctx.arc(piece.x, piece.y, piece.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // Reset when invisible
+        if (piece.opacity <= 0) {
+            piece.y = canvas.height + Math.random() * 50;
+            piece.x = Math.random() * canvas.width;
+            piece.opacity = 1;
+        }
+    });
+
+    requestAnimationFrame(updateConfetti);
+}
+
+createConfetti();
+updateConfetti();
+</script>
+</body>
+</html>
